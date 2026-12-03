@@ -7,7 +7,7 @@
 [![Hardware: CERN-OHL-S v2](https://img.shields.io/badge/Hardware-CERN--OHL--S%20v2-orange.svg)](LICENSE-HARDWARE)
 [![Code: MIT](https://img.shields.io/badge/Code-MIT-blue.svg)](LICENSE-CODE)
 [![Docs: CC BY 4.0](https://img.shields.io/badge/Docs-CC%20BY%204.0-lightgrey.svg)](LICENSE)
-[![Status](https://img.shields.io/badge/Status-Bedroom%20node%20running%2C%20family%20room%20not%20built-green.svg)](#status)
+[![Status](https://img.shields.io/badge/Status-Closed%3A%20bedroom%20node%20in%20service%2C%20family%20room%20follow--on-green.svg)](#status)
 [![Sponsor](https://img.shields.io/badge/Sponsor-%E2%9D%A4-EA4AAA.svg?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/wkcollis1-eng)
 
 </div>
@@ -15,8 +15,8 @@
 Two CO2 nodes, one in a bedroom and one in a family room. Each pairs an **Adafruit
 SCD30** (PID 4867, a Sensirion NDIR sensor) with a **Seeed XIAO ESP32-C3** on a
 small carrier board, inside a **Hammond 1551V4** enclosure. They run **ESPHome**
-and report to **Home Assistant**. The bedroom node is built and running; the
-family-room node is not built yet.
+and report to **Home Assistant**. The bedroom node is built and has run since
+2026-10-27; the family-room node is not built, and is left as follow-on work.
 
 All behaviour lives in one file, [`esphome/co2-node-common.yaml`](esphome/co2-node-common.yaml).
 Each node file holds nothing but its name and its own API key.
@@ -28,8 +28,8 @@ Each node file holds nothing but its name and its own API key.
 
 *The bedroom node as built: closed on 2026-11-01, and open on 2026-10-27, just
 after its USB flash to firmware 1.1 [M: photo EXIF]. More photos are under
-[As built](#as-built), and the first five nights of data are under
-[Field results](#field-results-the-first-five-nights).*
+[As built](#as-built), and 36 days of data are under
+[Field results](#field-results-36-days).*
 
 ---
 
@@ -66,22 +66,24 @@ three such moments, named in the header of the common file:
 
 | | |
 |---|---|
-| Firmware | **Rev 1.4-draft**, 2026-10-27 (1.0-draft 2026-10-18). On the bedroom node since 2026-10-27 18:13 |
-| Compile | Bedroom node, firmware 1.4: compiled on **ESPHome 2026.10.0** with 0 compiler warnings and 0 errors [M: build log, 2026-10-27; config_hash `0x664528e8`]; a deliberately broken lambda fails the same build, so the compile gate can fail. 1.0: both nodes on ESPHome 2026.9.1, 0 warnings, 0 errors [M: build logs, 2026-10-18; config_hash `0xa7e479a5` bedroom, `0xc9ec59d4` family room]. ESPHome's own advisory that an OTA password costs about 3.5 KB of flash prints for both, and is accepted |
-| Watchdog | Host-simulated: the clean config passes all 224 checks, and each of the 11 injected faults is caught [M: `harness/faults.py`, 2026-10-27, firmware 1.4; 35 checks and 5 faults on 2026-10-18]. See [The watchdog harness](#the-watchdog-harness) for what that does and does not prove. On the device: SCD30 unplugged on 2026-10-27, firmware 1.1. The node logged the fault at 259 s, HA showed CO2 unknown and the fault on, and the LED strobed [M]. Not repeated on 1.4. The 900 s recovery reboot, and the strobe stopping at the next good reading, have not been seen on the device |
-| Deployment | Bedroom node: in Home Assistant since 2026-10-27, firmware 1.4 [M: config_hash `0x664528e8`, ESPHome 2026.10.0, 0 warnings]. On a dresser about 10 ft from the bed [Bill]; 111.65 h with no reset to 2026-11-01 [M]. Family-room node: not built |
+| Firmware | **Rev 1.4-draft**, 2026-10-27 (1.0-draft 2026-10-18). On the bedroom node since 2026-10-27 18:13. The project closed on 2026-12-02 with the label unchanged, because "1.4-draft" is the string in the running binary [M: `fw_version`] |
+| Compile | Bedroom node, firmware 1.4: compiled on **ESPHome 2026.10.0** with 0 compiler warnings and 0 errors [M: build log, 2026-10-27; config_hash `0x664528e8`]; a deliberately broken lambda fails the same build, so the compile gate can fail. 1.0: both nodes on ESPHome 2026.9.1, 0 warnings, 0 errors [M: build logs, 2026-10-18; config_hash `0xa7e479a5` bedroom, `0xc9ec59d4` family room]. ESPHome's own advisory that an OTA password costs about 3.5 KB of flash prints for both, and is accepted. Rebuilt from the same file on **ESPHome 2026.10.2** and flashed over the air on 2026-11-02, with the same config_hash [M: HA version entity, built 2026-11-02 19:08:45 −0500; reset reason "Reboot request from esphome.ota"]. That build's log was not read, so its warning count is not known |
+| Watchdog | Host-simulated: the clean config passes all 224 checks, and each of the 11 injected faults is caught [M: `harness/faults.py`, 2026-10-27, firmware 1.4; 35 checks and 5 faults on 2026-10-18]. See [The watchdog harness](#the-watchdog-harness) for what that does and does not prove. On the device: SCD30 unplugged on 2026-10-27, firmware 1.1. The node logged the fault at 259 s, HA showed CO2 unknown and the fault on, and the LED strobed [M]. Not repeated on 1.4. The 900 s recovery reboot, and the strobe stopping at the next good reading, have not been seen on the device. The project closed on 2026-12-02 without repeating the test: in 868 h on 1.4 the fault path never fired [M], so it is unproven on the device |
+| Deployment | Bedroom node: in Home Assistant since 2026-10-27, firmware 1.4 [M: config_hash `0x664528e8`; ESPHome 2026.10.0, 0 warnings; ESPHome 2026.10.2 from 2026-11-02]. On a dresser about 10 ft from the bed [Bill]; 868.37 h to 2026-12-02 with one reset, the 2026-11-02 reflash [M]. Family-room node: not built, left as follow-on work |
 | Hardware | **No new PCB.** The carrier is an existing ESP32-C3 sensor-node board. The KiCad file here is that board, unchanged, with the SCD30 and the enclosure placed on it for a 3D fit check |
 
-## Field results: the first five nights
+## Field results: 36 days
 
-The bedroom node ran from 2026-10-27 18:14 EDT to 2026-11-01 08:52 EST on
-firmware 1.4: 111.65 h and five nights [M: InfluxDB and the HA recorder, read
-2026-11-01]. That is one node in one room in late October, with outdoor
-temperatures from 26.9 to 67 °F [M].
+The bedroom node ran from 2026-10-27 18:14 EDT to 2026-12-02 21:36 EST on
+firmware 1.4: 868.37 h and 36 nights [M: InfluxDB, read 2026-12-02]. That is one
+node in one room from late October into December, with outdoor temperatures from
+21.3 to 74.1 °F [M: n = 3,394]. The first five nights were published first. They
+turned out to be the high end of the run, not typical of it: see
+[The room](#the-room). Their chart is kept here.
 
 ![Bedroom CO2 over five nights, between 875 and 1,314 ppm: high overnight, lower by day, with a 39 h span and no furnace cycle around the highest reading](hardware/as-built/co2-first-five-days.png)
 
-*UBA: 1,000 ppm is the line to open a window, and 2,000 ppm is unacceptable
+*The first five nights. UBA: 1,000 ppm is the line to open a window, and 2,000 ppm is unacceptable
 [S: Umweltbundesamt, "Leitwerte für Kohlendioxid in der Innenraumluft" (2008),
 table; not in this repository]. DTU: above 1,150 ppm in a bedroom, sleep quality
 is adversely affected [S: DTU news, May 2023, "Ventilate your bedroom at night";
@@ -89,145 +91,258 @@ not in this repository].*
 
 ### Conclusions
 
-1. **The node is reliable so far, on the healthy path.** It ran 111.65 h with no
-   reset and no fault. The three longest gaps in the data were Home Assistant
-   restarting, and the node's uptime ran straight through them. This window did
-   not exercise the fault path: see Watchdog under [Status](#status).
-2. **The room runs elevated, not extreme.** All 6,695 one-minute means were above
-   800 ppm, and none reached 1,500 ppm. Four of the five nights averaged above
-   1,000 ppm by more than the sensor's ±60 ppm; the fifth, at 1,042 ppm, did not.
-   The two highest nights, 1,203 and 1,206 ppm, are 53 to 56 ppm over DTU's 1,150
-   line [D]. That is inside ±65 ppm, so this sensor cannot place them above it.
-   Nothing here ventilates on its own, so lowering a high reading means opening
-   something by hand.
-3. **Turning ASC off was right for this room.** The lowest minute in five days was
-   874.9 ppm, 449 ppm above the 426 ppm outdoor reference [D: 874.9 − 426]. ASC
-   needs regular fresh air, and this room did not reach it once in the window.
-4. **CO2 fell on all five mornings, and no single cause covers them.** Oct 30 fell
-   with no furnace running, and three other mornings were falling before the usual
-   waking hour. See [The furnace](#the-furnace).
-5. **No firmware or configuration change follows from this.** The explanations
-   below are still models, and a model does not justify changing a running node.
+1. **The node is reliable on the healthy path.** It ran 868.37 h with one reset,
+   a deliberate reflash, and CO2 Sensor Fault never came on [M]. It rode through an
+   8.5 h router outage with its uptime unbroken [M]. The fault path never fired, and
+   the project closed without bench-testing it, so on firmware 1.4 it is **unproven
+   on the device**: see Watchdog under [Status](#status).
+2. **The room runs elevated, not extreme.** The mean was 928 ppm. A third of the
+   minutes were above 1,000 ppm, a tenth above 1,150, and none above 1,500
+   [D: n = 51,587; see The room]. The first five nights averaged 1,074 ppm, against
+   907 ppm for the rest of the run [M]. Nights with one sleeper ran 230 ppm below
+   nights with two, p = 0.0001 [D: n = 4 and 29, 23:30 to 02:10; a comparison
+   chosen after looking]. Yet the two-sleeper nights' 23:00 to 06:00 means alone
+   spread over 494 ppm [M].
+3. **The furnace lowers bedroom CO2, shown out of sample.** A prediction was
+   registered before November's furnace record was compared with CO2, and it hit:
+   a cycle moved CO2 14.6 ppm lower than clear time at the same hour of day,
+   p < 0.0001 [D: 217 cycles, 1,246 windows]. The furnace does not set the night's
+   level.
+4. **The calibration held.** The house stood empty for two nights in
+   mid-November. The bedroom decayed toward 452 ppm, 26 to 28 ppm above the 426 ppm
+   FRC reference and inside the sensor's ±43 ppm at that level [D]. So there is no
+   drift beyond the sensor's accuracy three weeks after the FRC, though that does
+   not prove there is none.
+5. **Cooking is not shown to move the bedroom.** Evening oven and hood use, read
+   off the kitchen circuit that carries them, did not move the bedroom beyond its
+   ordinary evening fall [D: n = 25, p = 0.27]. A pattern found after looking is
+   kept as a hypothesis: the hood lowers the bedroom, and the oven run without the
+   hood raises it.
+6. **No firmware or configuration change follows from this.**
 
 ### The node
 
 | Check | Result |
 |---|---|
-| Resets | 0. Uptime reached 401,944 s with no drop [M] |
+| Resets | 1: the reflash to ESPHome 2026.10.2 on 2026-11-02 at 19:09 EST, with the same config_hash [M]. After it, uptime ran to 2,600,823 s with no drop [M] |
 | Fault | CO2 Sensor Fault never on, and CO2 Stale Reboots stayed 0 [M: recorder] |
-| CO2 (2 s) rows | 198,331 of 200,970 expected, 98.7 % [D: 111.65 h × 1,800 per h]. A lower bound: HA records only changes, so a repeated reading leaves no row |
-| Gaps over 4 s | 9. The longest, 218, 137 and 29 s, are HA restarts [M: logbook, Oct 28 22:55, Oct 29 22:04, Oct 31 11:44]. The other six are 13 s or shorter |
-| CO2 as a mean | CO2 matches the mean of the previous 60 s of CO2 (2 s): error sd 0.09 ppm, largest 1.08 ppm [D: n = 1,336] |
-| Reading noise | 1.04 ppm from one 2 s reading to the next [D: sd of the differences / √2, n = 198,250]. A floor, not the accuracy: neighbouring readings need not be independent |
-| WiFi | −30 to −19 dBm, median −21 [M: forward-filled on a 60 s grid, n = 6,700] |
-| Free heap | Median by quarter of the run: 203,604, 203,608, 203,568, 203,568 B [M: forward-filled, n = 6,699]. No leak visible over a run this short |
-| Loop time | Median 24 ms in every quarter. The 281 ms maximum was at boot [M] |
-| SCD30 temperature | 9.54 °F above the upstairs thermostat, sd 0.35 [D: n = 1,219, from 10 h after boot]. Dew points 1.23 °F apart, sd 0.45 [D]. The thermostat is not in the bedroom, so this shows the offset is steady, not how large it is |
+| Offline | 14 spells with Node Status off. In 13 the node's uptime ran straight through, so Home Assistant or the network dropped, not the node; the 14th was the reflash [M]. The longest was a router outage: 511.5 min with no rows [M] |
+| CO2 (2 s) rows | 1,529,535 of 1,563,070 expected, 97.9 % [D: 868.37 h × 1,800 per h]. A lower bound: HA records only changes, so a repeated reading leaves no row |
+| CO2 as a mean | First five nights: CO2 matches the mean of the previous 60 s of CO2 (2 s), with error sd 0.09 ppm and largest error 1.08 ppm [D: n = 1,336]. Not repeated |
+| Reading noise | First five nights: 1.04 ppm from one 2 s reading to the next [D: sd of the differences / √2, n = 198,250]. A floor, not the accuracy. Not repeated |
+| WiFi | −41 to −19 dBm, median −30 [M: forward-filled on a 60 s grid, n = 49,719] |
+| Free heap | Median by quarter of the run: 203,604, 203,688, 203,664, 203,692 B [M: forward-filled, n = 33,516]. No leak visible over 36 days |
+| Loop time | Median 24 ms in every quarter, maximum 281 ms [M: n = 33,136] |
+| SCD30 temperature | First five nights: 9.54 °F above the upstairs thermostat, sd 0.35 [D: n = 1,219]. The thermostat is not in the bedroom, so this shows the offset is steady, not how large it is. Not repeated |
 
 ### The room
 
-One-minute means, n = 6,695 [M]: 874.9 to 1,313.5 ppm, mean 1,074.2, median
-1,075.4. Above 1,000 ppm: 4,597, or 68.7 % [D]. Above 1,150 ppm: 2,042, or 30.5 %
-[D]. Above 1,500 ppm: 0.
+One-minute means, n = 51,587 [M]: 433.2 to 1,493.4 ppm, mean 928.4, median 946.7.
+Above 1,000 ppm: 17,329 minutes, 33.6 % [D]. Above 1,150 ppm: 5,136, 10.0 % [D].
+Above 1,500 ppm: 0. Accuracy is ±60 ppm at 1,000 and ±65 ppm at 1,150 [D: see
+below], so a minute within that distance of a line cannot be placed on either side.
 
-| Night, 23:00 to 06:00 | n | Mean, ppm | Lowest | Highest | Highest 2 h mean |
-|---|---|---|---|---|---|
-| Oct 27-28 | 419 | 1,137 | 975 | 1,188 | 1,173 |
-| Oct 28-29 | 420 | 1,135 | 1,063 | 1,176 | 1,160 |
-| Oct 29-30 | 420 | 1,206 | 1,127 | 1,283 | 1,250 |
-| Oct 30-31 | 420 | 1,203 | 1,084 | 1,245 | 1,226 |
-| Oct 31-Nov 1 | 480 | 1,042 | 951 | 1,079 | 1,068 |
+| Seven days from | Minutes | Mean, ppm | Lowest | Highest |
+|---|---|---|---|---|
+| Oct 27 | 9,041 | 1,083.3 | 760.9 | 1,493.4 |
+| Nov 3 | 10,076 | 844.4 | 494.1 | 1,182.5 |
+| Nov 10 | 10,081 | 805.8 | 433.2 | 1,135.6 |
+| Nov 17 | 10,081 | 992.2 | 478.3 | 1,473.0 |
+| Nov 24 | 9,570 | 942.9 | 617.7 | 1,443.7 |
+| Dec 1 (2 days) | 2,738 | 890.6 | 767.7 | 1,035.4 |
 
-The last night is 8 h because the clocks went back. The run's highest minute,
-1,313.5 ppm, came at 06:37 on Oct 30, just after that night's window closed.
+[M: room.py, 1-min means.] The Nov 10 week holds the two empty-house nights.
 
-Two adults slept in the room every night, and the door stayed open [Bill]. So
-neither head count nor the door explains the 164 ppm between the lowest and highest
-night means [D: 1,206 − 1,042].
+Nights, 23:00 to 06:00: 35 of 36 had at least 90 % of their minutes. The missing one
+is the router outage [M]. Their means ran from 455.4 to 1,324.6 ppm, median 1,038.1
+[M]. 18 were above 1,000 ppm, 4 above 1,150, and 7 below 900, two of those the
+empty-house nights [M]. The occupied nights alone ran from 830.9 to 1,324.6 ppm [M].
+
+Two adults slept in the room on the first five nights, with the door open [Bill].
+On four nights in early November one person slept there, with the door open; on
+the other occupied nights, two [Bill, 2026-12-02]. A prediction written on
+2026-10-28 from the first night held: one sleeper would level off at 700 to
+900 ppm. Over 23:30 to 02:10, the window the first night's 1,172 ppm was read over,
+the four nights read 782.7 to 875.7 ppm [M]. Two cautions. None of the four
+levelled off: each rose through the night, by 65 to 277 ppm from the 23:00 hour to
+the 05:00 hour [D]. And on 23:00 to 06:00 means one of them, at 916.7 ppm, is
+outside the band [M].
+
+Head count moves the night, but it does not set it. Over the same window the
+one-sleeper nights averaged 824.8 ppm, against 1,054.8 for the 29 two-sleeper
+nights, p = 0.0001 [D: one-sided permutation, 20,000; a comparison chosen after the
+data was seen]. Yet two two-sleeper nights read lower than the highest one-sleeper
+night [M], and both ends of the 494 ppm between the lowest and highest occupied
+nights are two-sleeper nights [D: 1,324.6 − 830.9]. Furnace minutes and outdoor
+temperature do not explain that spread either: see [The furnace](#the-furnace).
 
 ### The furnace
 
-On four of the five mornings a long furnace cycle started between 05:06 and 05:32,
-and CO2 was 95 to 139 ppm lower 15 min after it ended [M]. The fifth morning, Oct 30,
-had no cycle: CO2 kept climbing until 06:37 and set the run's highest minute, then
-fell 138 ppm by 08:50 with the furnace off [M]. So the morning fall does not need
-the furnace. Between 04:00 and 09:00 the fall from peak to low was 155 to 278 ppm on
-the four furnace mornings against 138 on Oct 30, and the steepest 10 min was 70 to
-173 ppm against 65 [M: window chosen after seeing the data]. One morning without a
-cycle is too few to test that difference.
+**The first five days.** A cycle moved CO2 a median 13.3 ppm lower than clear time
+in the 25 min from its start. Holding time of day constant left that at p = 0.054
+within 2 h blocks [D: 25 cycles, 196 windows, 20,000 permutations]. So the effect
+was possible but not shown. One morning fell with no cycle at all [M: Oct 30], so
+the furnace is not needed for the morning fall. The morning-by-morning detail is in
+this file's git history.
 
-Nobody is usually up before 06:00 [Bill], and that splits the mornings. Oct 30's
-peak came after it, so getting up fits that morning. It does not fit three of the
-others, which were already falling before 06:00, each with a cycle running [D: 1
-min means]:
+**The registered test.** Before November's furnace record was compared with CO2,
+the same test was fixed for 2026-11-01 13:52Z to 2026-12-02 12:00Z [I: written down
+on 2026-12-02]:
 
-| Morning | Cycles between 05:00 and 06:00 | CO2 change, 05:00 to 06:00, ppm |
-|---|---|---|
-| Oct 28 | 05:06-05:31, 05:46-05:58 | −122 |
-| Oct 29 | 05:32-05:54 | −77 |
-| Oct 30 | None | +33 |
-| Oct 31 | 05:31-05:56 | −102 |
-| Nov 1 | 05:30-06:22 | +44 |
+- A cycle is an off-to-on edge of the furnace's running sensor. Its change is
+  CO2 25 min after the start, minus CO2 at the start, using 1-minute means.
+- Clear windows are non-overlapping 25 min windows. The furnace is off through each
+  window and for the 25 min before it.
+- The statistic is the median change for cycles minus the median for clear windows.
+  It is tested one-sided, shuffling only within 2 h blocks of the day,
+  20,000 times.
+- The prediction: p < 0.05, and a difference between −5 and −25 ppm.
 
-Nov 1 does not decide it. CO2 rose through the first 26 min of that cycle and fell
-from 05:56, on the first morning after the clocks went back, when the usual hour may
-have moved on the clock. The waking hour is the usual one, not a log of these
-mornings, so this is a pattern and not a proof.
+**It hit.** 217 cycles against 1,246 clear windows. The median change was −11.8 ppm
+for cycles and +2.8 ppm for clear windows. The difference is −14.6 ppm, inside the
+band, and p < 0.0001, with 0 of 20,000 shuffles as extreme [D]. Cycles had a median
+length of 9.6 min, ranging from 4.3 to 45.4 [M].
 
-Oct 30 sits inside the longest span without a cycle, 39.07 h from Oct 29 06:58 to
-Oct 30 22:02, when CO2 averaged 1,150 ppm [M: n = 2,344].
-
-| Day | CO2 mean, ppm | Furnace cycles | Furnace minutes | Outdoor mean, °F |
+| Block | Cycles | Median, ppm | Clear windows | Median, ppm |
 |---|---|---|---|---|
-| Oct 28 | 1,009 | 9 | 117 | 42.2 |
-| Oct 29 | 1,103 | 2 | 51 | 50.7 |
-| Oct 30 | 1,191 | 1 | 10 | 55.0 |
-| Oct 31 | 1,029 | 6 | 87 | 46.8 |
+| 00-02 | 7 | −11.3 | 131 | +4.0 |
+| 02-04 | 13 | −50.7 | 113 | +2.8 |
+| 04-06 | 36 | −29.2 | 71 | +5.1 |
+| 06-08 | 35 | −13.1 | 48 | +3.0 |
+| 08-10 | 19 | −22.5 | 96 | +1.6 |
+| 10-12 | 15 | −3.6 | 115 | −3.1 |
+| 12-14 | 12 | −15.3 | 119 | −9.0 |
+| 14-16 | 9 | −11.6 | 122 | +3.4 |
+| 16-18 | 16 | −31.5 | 116 | +0.6 |
+| 18-20 | 18 | −0.1 | 107 | +4.6 |
+| 20-22 | 30 | +27.6 | 79 | +13.4 |
+| 22-24 | 7 | −9.4 | 129 | +10.4 |
 
-Across all 25 cycles, CO2 moved by a median of −10.2 ppm in the 25 min from the
-start of a cycle, against +3.1 ppm in 196 non-overlapping 25 min windows clear of
-the furnace. The difference is −13.3 ppm, one-sided permutation p = 0.0027 [D:
-20,000 permutations]. That test does not hold time of day constant, and 10 of the
-25 cycles started between 04:00 and 08:00 [M]. Holding it constant weakens the
-result: p = 0.027 shuffling within 4 h blocks of the day, and p = 0.054 within 2 h
-blocks [D: 20,000 permutations each]. All three treat the windows as independent,
-which makes them look stronger than they are. Nor was the fall prompt or uniform: 7
-cycles ended the 25 min higher than they began, and the longest, 52.5 min on Nov 1,
-was 47 ppm up at 25 min and 95 ppm down 15 min after it ended [M]. The gap shows
-before waking, not after: from 04:00 to 06:00 the cycles' median was −31.5 ppm
-(n = 6) against +6.1 ppm for the clear windows (n = 10), and from 06:00 to 08:00 it
-was −6.6 ppm (n = 4) against −9.2 ppm (n = 8) [D: 2 h blocks, read after seeing the
-data, not tested].
+[D: 25 min change from the cycle or window start, local time.] Two checks run after
+the result treat larger units as independent, which is fairer than treating windows
+as independent:
 
-So a furnace effect is possible but not shown. Three explanations fit parts of
-this [I]: the blower mixes bedroom air with the rest of the house; warm days need
-less furnace and also push less air through the house; or people get up at about
-the same hour. The blower covers the falls before 06:00 but not Oct 30, and getting
-up covers Oct 30 but not those falls, so both may act [I: falsified by a morning
-that falls before 06:00 with no cycle running and nobody up]. Four days cannot
-separate them, because furnace minutes and outdoor temperature move together. The
-family-room node
-can test the first: blower mixing
-would pull the two rooms together during a cycle [I: falsified if the gap between
-them holds through cycles].
+- By day and 2 h block, 89 of 132 cells were negative, sign test p = 7.7 × 10⁻⁵ [D].
+- By day, 24 of 26 were negative, p = 1.05 × 10⁻⁵ [D].
+
+The 20:00 block runs the other way. Blower mixing predicts that if, in the evening,
+the bedroom sits below the rest of the house [I: falsified if the family-room node
+reads below the bedroom at that hour].
+
+**It does not set the night's level.** Across 35 nights, night-mean CO2 against
+furnace minutes gives Spearman rho = −0.27, permutation p = 0.11. With the two
+empty-house nights out it is −0.13, p = 0.46 [D]. Against outdoor temperature it is
++0.10, p = 0.56, and −0.02, p = 0.89 [D]. Furnace minutes follow outdoor
+temperature closely, rho = −0.78, p < 0.0001 [D], so this data cannot separate the
+two anyway. Each cycle pulls the bedroom down a little, but something else sets the
+night.
+
+The mechanism is still a model [I]: the blower mixes the bedroom with the rest of
+the house, or the house takes in more outdoor air while the furnace runs. The
+family-room node would separate them, because mixing pulls the two rooms together
+during a cycle [I: falsified if the gap between them holds through cycles].
+
+### The empty house
+
+For two nights in mid-November the house was empty [Bill]. With nobody breathing
+in it, bedroom CO2 fell along an exponential toward a floor. The fit is
+C(t) = Ca + A·e^(−λt), from four start times 2 h apart on the first afternoon up to
+the household's return [D: n = 2,520 to 2,880 one-minute means over 42 to 48 h]:
+
+| Fit start | λ, per h | Time constant, h | Ca, ppm | rms, ppm |
+|---|---|---|---|---|
+| +0 h | 0.0995 | 10.1 | 451.8 | 6.2 |
+| +2 h | 0.1055 | 9.5 | 453.6 | 5.7 |
+| +4 h | 0.1060 | 9.4 | 453.7 | 5.8 |
+| +6 h | 0.1040 | 9.6 | 453.2 | 5.8 |
+
+[D: λ on a grid, Ca and A by least squares.] Forcing Ca to 426 ppm fits worse: rms
+is 10.0 to 12.3 ppm, and λ drifts with the start time, from 0.072 to 0.059 per h
+[D]. The last 12 h before the return averaged 456.0 ppm, with a range of 433.2 to
+471.0 [M: n = 720].
+
+![Bedroom CO2 with the house empty: one-minute means fall from about 730 ppm along an exponential toward a floor near 452 ppm over 48 h, inside the sensor's accuracy band around 426 ppm; a fit with the floor forced to 426 ppm misses the tail](hardware/as-built/co2-empty-house-decay.png)
+
+*The +0 h fit from the table, and the same fit with Ca forced to 426 ppm [D]. The
+shaded band is the sensor's ±43 ppm accuracy around the 426 ppm FRC reference [D].
+The lowest minute, 433.2 ppm, is marked [M]. The axis counts hours from the first
+fit start.*
+
+- **The calibration.** Ca, at 452 to 454 ppm, is 26 to 28 ppm above the 426 ppm FRC
+  reference. The sensor's accuracy at that level is ±43 ppm [D: 30 ppm + 3 % of
+  426]. So three weeks after the FRC there is no drift beyond the sensor's
+  accuracy. That cannot separate a small drift from outdoor air above 426 ppm that
+  weekend. The lowest minute, 433.2 ppm, bounds the node at no more than about 7 ppm
+  high there, if outdoor air was at least 426 ppm [D on I].
+- **The air change rate.** If the house mixes well, λ is its air change rate: about
+  0.10 per hour, a time constant near 10 h, a half-life near 7 h [I: one weekend, one
+  weather; falsified by a tracer or blower-door rate that disagrees]. This is why
+  ASC had to be off. No occupied night averaged below 830 ppm [M], so the room never
+  sees the fresh air ASC assumes.
+
+### Cooking
+
+The house has a GE Profile gas range with a hood ducted outdoors [Bill]. SEM Counter #1, the
+kitchen circuit the range and hood share, shows three levels [Bill, 2026-12-02;
+levels M]:
+
+- about 140 W: the hood fan
+- about 420 W: the oven's igniter, on while the bake burner burns
+- about 540 W: both
+
+The stovetop's spark ignition leaves no trace, so a stovetop meal without the hood
+is invisible here.
+
+On 25 of 34 evenings the circuit ran a cooking episode: 14 with the oven, 11 with
+the hood alone [M]. The two empty-house days are excluded. The table compares bedroom
+CO2 from the start of each episode to 30 min after it ended against the same clock
+span on other evenings [D: two-sided, 20,000 random pairings]:
+
+| Evenings | n | Median change, ppm | Same span, other evenings, ppm | p |
+|---|---|---|---|---|
+| All with cooking | 25 | −58.0 | −41.6 | 0.27 |
+| Oven | 14 | −42.9 | −44.4 | 0.93 |
+| Hood only | 11 | −65.5 | −35.9 | 0.12 |
+
+Cooking is not shown to move the bedroom. The comparison column matters: the
+bedroom falls in the early evening whether anyone cooks or not, and this data
+cannot say why. Nor does cooking set the night. Night-mean CO2 against oven minutes
+gives rho = +0.18, p = 0.31, and against hood minutes +0.10, p = 0.57 [D: n = 32].
+
+One pattern came out after looking, so it is a hypothesis, not a result. The
+evening change falls with hood minutes, rho = −0.42, p = 0.040, and rises with oven
+minutes run without the hood, rho = +0.38, p = 0.060 [D: n = 25, about nine tests
+deep]. The two largest rises of the run, +417 and +240 ppm, came on the two evenings
+with the most oven time without the hood, 70 and 30 min [M]. The second evening
+holds the run's highest minute, 1,493.4 ppm [M]. Unvented combustion and a hood
+that exhausts outdoors predict that direction [I: falsified if, over the coming
+winter, evenings with 30 min or more of oven without the hood rise no more than
+other evenings]. Two evenings cannot carry it. There were no guests on either
+evening [Bill], so extra people do not explain the two rises.
+
+An earlier proxy, the kitchen lights coming on, showed nothing
+[D: n = 26, p = 0.26 to 0.78].
 
 ### What this does not establish
 
-- **The absolute level.** The only reference is the porch FRC of 2026-10-27, at
-  an assumed 426 ppm [I], and nothing has checked the node since: no second
-  instrument and no outdoor re-check [M]. If the porch air was above 426 ppm, the
-  FRC set the node low, so that error would make these readings too low, not too
-  high [I: falsified by a reference meter reading below the node]. Accuracy is
-  ±(30 ppm + 3 %) [S: SCD30 Interface Description v1.0-D1, p1], or ±60 ppm at
-  1,000 and ±65 ppm at 1,150 [D].
-- **The differences between nights.** Head count and the door were the same
-  every night, so the 164 ppm has no explanation here.
+- **The absolute level, beyond ±43 ppm.** The empty-house decay agrees with the FRC
+  to within the sensor's accuracy. No second instrument has checked the node [M].
+  Accuracy is ±(30 ppm + 3 %) [S: SCD30 Interface Description v1.0-D1, p1], or
+  ±60 ppm at 1,000 and ±65 ppm at 1,150 [D].
+- **The differences between occupied nights.** They span 494 ppm, and both ends
+  are two-sleeper nights. One sleeper lowers a night, but neither head count, the
+  furnace nor outdoor temperature explains the spread. The door's state is known
+  only for the first five nights and the four one-sleeper nights [Bill].
 - **The air at the bed.** The node sits on a dresser about 10 ft from the bed
   [Bill]. These are readings at one point in the room, not in the breathing zone.
-- **The rest of the house.** Whether the bedroom is worse than other rooms needs
-  the family-room node.
-- **Winter.** Five days in late October say nothing about January, when the
-  furnace runs far more and the windows stay shut.
+- **The rest of the house.** Whether the bedroom is worse than other rooms, and
+  how the furnace moves bedroom CO2, both need the family-room node. It is left as
+  follow-on work.
+- **The fault path on the device.** In 868 h it never fired, and the project
+  closed without bench-testing it.
+- **Cooking's effect.** It is not shown, and one hypothesis is open.
+- **January.** The run reached 21.3 °F outdoors [M]. Deep winter, with the furnace
+  running far more, has not been seen.
 
 ## Repository layout
 
@@ -236,7 +351,7 @@ esphome/    Node firmware: co2-node-common.yaml plus one thin file per node
 harness/    Host-side simulation of the watchdog lambdas, and its fault injector
 hardware/   KiCad 10 board (fit-check model) and footprint library
   CO2 Monitor_*.png   The two 3D renders in Fit in the enclosure
-  as-built/           Photographs of the bedroom node, and the field-results chart
+  as-built/           Photographs of the bedroom node, and the two field-results charts
   3d/                 Vendor 3D models: SCD30, XIAO ESP32-C3, USB-C plug
   adafruit-scd30/     Adafruit's EAGLE files for the SCD30 breakout, with their licence
   Seeed_XIAO_ESP32C3/ KiCad redraw of the XIAO's schematic, for net checking
