@@ -1438,7 +1438,7 @@
 		(model "${KICAD10_3DMODEL_DIR}/Connector_PinSocket_2.54mm.3dshapes/PinSocket_1x06_P2.54mm_Vertical.step"
 			(hide yes)
 			(offset
-				(xyz 0 6.35 0)
+				(xyz 0 5.85 0)
 			)
 			(scale
 				(xyz 1 1 1)
@@ -1482,9 +1482,8 @@
 			)
 		)
 		(model "${KIPRJMOD}/CO2_Monitor/CO2_Monitor.3dshapes/Hammond_1551V4_Cover.step"
-			(hide yes)
 			(offset
-				(xyz -16.5 21.5 0)
+				(xyz -16.25 -22 41)
 			)
 			(scale
 				(xyz 1 1 1)
